@@ -1,0 +1,146 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #1a002b, #0c0015);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  position: relative;
+}
+
+/* الخلفية ثابتة */
+.background {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle at top, #1a002b, #0c0015); /* نفس اللون اللي طلبته */
+  z-index: 0;
+}
+
+/* جسم الصفحة */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  position: relative;
+}
+/* القلوب */
+.hearts-bg span {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.3;
+  animation: float 8s infinite alternate;
+}
+
+/* النجوم */
+.stars-bg span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: twinkle 5s infinite alternate;
+}
+
+/* الثلج */
+.snow span {
+  position: absolute;
+  top: -10px;
+  color: white;
+  font-size: 10px;
+  opacity: 0.2;
+  animation: fall linear infinite;
+}
+
+/* حركة القلوب */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+/* حركة النجوم */
+@keyframes twinkle {
+  0% { opacity: 0.2; }
+  50% { opacity: 0.6; }
+  100% { opacity: 0.2; }
+}
+
+/* حركة الثلج */
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity:0.2; }
+  50% { opacity:0.4; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity:0; }
+}
+
+/* الحاوية والفريم */
+.container {
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+}
+
+.card {
+  width: 90%;
+  max-width: 420px;
+  height: 550px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px);
+  border-radius: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  z-index: 6;
+}
+
+/* القلب */
+.heart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 7;
+}
+
+.real-heart {
+  font-size: 130px;
+  text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff8fb1;
+  animation: heartbeat 1s infinite alternate;
+}
+
+.heart-text {
+  margin-top: 20px;
+  font-size: 22px;
+  font-family: 'Pacifico', cursive;
+  text-shadow: 0 0 8px #ffb3ec;
+}
+
+/* تأثير خفقان القلب */
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}

@@ -1,0 +1,188 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Pacifico', cursive;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #120018, #2a0033);
+  color: #fff;
+  overflow-y: auto;
+}
+
+/* الخلفية */
+.space-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dots span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 50%;
+  animation: glow 2s infinite alternate;
+}
+
+.hearts-bg span {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.15;
+  animation: float 10s ease-in-out infinite;
+}
+
+@keyframes glow {
+  from { opacity: 0.2; transform: scale(1); }
+  to { opacity: 0.9; transform: scale(1.8); }
+}
+
+@keyframes float {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(30px,-30px); }
+  100% { transform: translate(0,0); }
+}
+
+/* المحتوى */
+.container {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 30px 0;
+}
+
+.page-frame {
+  width: 95%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 30px;
+  padding: 20px;
+  box-shadow: 0 0 40px rgba(255,0,255,0.25);
+  text-align: center;
+}
+
+/* الفيديو */
+.video-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  box-shadow: 0 0 25px rgba(255,0,255,0.3);
+}
+
+.video-box iframe {
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(3px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.overlay p {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+.video-text,
+.slider-text {
+  font-size: 20px;
+  margin: 12px 0;
+  color: #ff99ff;
+}
+
+/* الصور */
+.slider {
+  width: 100%;
+  max-width: 420px; /* أو حسب حجم الفريم */
+  height: 300px;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+.slider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+} 
+/* العداد */
+.counter-box {
+  margin: 15px 0;
+  font-size: 18px;
+  color: #ffccff;
+}
+
+.start-text {
+  font-size: 16px;
+  margin-top: 5px;
+}
+
+/* مربعات */
+.transparent-box {
+  background: rgba(255,255,255,0.1);
+  padding: 15px;
+  border-radius: 15px;
+  margin: 15px 0;
+  font-size: 18px;
+}
+
+.wishes-box {
+  background: rgba(255,255,255,0.15);
+  padding: 20px;
+  border-radius: 20px;
+  text-align: right;
+  margin: 20px 0;
+}
+
+.wishes-box h3 {
+  color: #ff99ff;
+  margin-bottom: 10px;
+}
+
+.wishes-box ul {
+  list-style: none;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.support-text {
+  font-size: 16px;
+  margin-bottom: 20px;
+  color: #ffccff;
+}
+
+/* زر */
+#nextBtn {
+  padding: 10px 40px;
+  border-radius: 30px;
+  border: 2px solid #fff;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#nextBtn:hover {
+  background: #fff;
+  color: #2a0033;
+}

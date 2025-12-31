@@ -1,0 +1,60 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Pacifico', cursive; }
+
+body {
+  min-height:100vh;
+  background: linear-gradient(135deg,#120018,#2a0033);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* الخلفية */
+.space-bg { position:fixed; inset:0; z-index:0; pointer-events:none; }
+.dots span {
+  position:absolute;
+  width:2px; height:2px;
+  background:rgba(255,255,255,0.7);
+  border-radius:50%;
+  animation: glow 2s infinite alternate;
+}
+.hearts-bg span {
+  position:absolute;
+  font-size:20px; opacity:0.15;
+  animation: float 10s ease-in-out infinite;
+}
+@keyframes glow { from {opacity:0.2; transform:scale(1);} to {opacity:0.9; transform:scale(1.8);} }
+@keyframes float { 0%{transform:translate(0,0);}50%{transform:translate(30px,-30px);}100%{transform:translate(0,0);} }
+
+/* الفريم */
+.container {
+  position:relative; z-index:5;
+  width:90%; max-width:500px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 30px;
+  box-shadow:0 0 35px rgba(255,0,255,0.25);
+  text-align:center;
+}
+
+/* النصوص */
+.main-text { font-size: 22px; line-height: 1.5; text-align:center; color: #ffccff; margin-bottom: 25px; word-wrap: break-word; }
+.name-text { font-size: 36px; margin-bottom: 15px; color: #ff99ff; }
+.love-text { font-size: 20px; color: #ffccff; margin-bottom: 10px; }
+.love-box { background: rgba(255,255,255,0.1); padding: 15px 20px; border-radius: 15px; margin:15px 0; font-size:20px; color:#ffccff; }
+#againBtn { display:inline-block; padding:10px 40px; border-radius:30px; border:2px solid #fff; font-size:22px; cursor:pointer; margin-top:25px; transition:0.3s; }
+#againBtn:hover { background:#fff; color:#2a0033; }
+
+/* ظهور تدريجي */
+.fade-slide { opacity:0; transform:translateY(-50px); animation: fadeDown 0.7s forwards; }
+.fade-only { opacity:0; animation: fadeIn 1.3s forwards; }
+.delay1 { animation-delay:1s; }
+.delay2 { animation-delay:2.5s; }
+.delay3 { animation-delay:4.5s; }
+.delay4 { animation-delay:6.3s; }
+.delay5 { animation-delay:7.5s; }
+@keyframes fadeDown { to { opacity:1; transform:translateY(0);} }
+@keyframes fadeIn { to { opacity:1; } }
